@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E.D.I.T.H. Browser Assistant</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar"><div class="brand-mark">E</div><div class="brand-copy"><h1>E.D.I.T.H.</h1><p>Browser assistant</p></div><span class="status-dot" id="statusDot" title="Ready"></span></header>
+    <nav class="tabs" aria-label="Main navigation"><button class="tab active" data-view="chat">Chat</button><button class="tab" data-view="handy">Handy</button><button class="tab" data-view="settings">Instellingen</button></nav>
+    <main>
+      <section class="view active" id="chatView">
+        <div class="page-context"><div><strong>Huidige pagina</strong><p id="pageLabel">Nog geen pagina gelezen</p></div><button class="button secondary small" id="readPageButton">Lees pagina</button></div>
+        <div class="messages" id="messages" aria-live="polite"><div class="welcome"><div class="welcome-icon">✦</div><h2>Waarmee kan ik helpen?</h2><p>Stel een vraag of lees de huidige pagina om context aan je chat toe te voegen.</p></div></div>
+        <form class="composer" id="chatForm"><textarea id="chatInput" rows="3" placeholder="Vraag iets aan E.D.I.T.H...." required></textarea>
+          <div class="composer-bottom"><label class="checkline"><input type="checkbox" id="includeContext"><span>Gebruik pagina-context</span></label><button class="button primary" id="sendButton" type="submit">Verstuur <span>↗</span></button></div>
+        </form>
+      </section>
+      <section class="view" id="handyView">
+        <div class="mode-heading"><span class="eyebrow">BROWSER AGENT</span><h2>Handy modus</h2><p>Laat E.D.I.T.H. de opdracht op je huidige pagina lezen, uitwerken en antwoorden klaarzetten.</p></div>
+        <div class="handy-card"><div class="handy-card-icon">⌁</div><div><strong>Automatische opdrachtlezer</strong><p>De AI krijgt de zichtbare pagina en herkent invulvelden. Je ziet eerst een voorbeeld.</p></div></div>
+        <button class="button primary full" id="runHandyButton">Lees opdracht &amp; maak <span>✦</span></button>
+        <p class="fineprint">Niets wordt automatisch verzonden of ingeleverd. Jij controleert en kiest zelf of antwoorden worden ingevuld.</p>
+        <div class="handy-result hidden" id="handyResult"><div class="result-header"><div><span class="eyebrow">AI RESULTAAT</span><h3 id="handySummary">Opdracht gelezen</h3></div><span class="result-count" id="answerCount">0 velden</span></div>
+          <div class="explanation" id="handyExplanation"></div><div class="answer-list" id="answerList"></div>
+          <button class="button primary full" id="applyAnswersButton" disabled>Vul antwoorden in <span>✓</span></button>
+          <p class="fineprint">Invullen verandert alleen de weergegeven antwoordvelden. De extensie klikt niet op knoppen.</p>
+        </div>
+      </section>
+      <section class="view" id="settingsView">
+        <div class="mode-heading"><span class="eyebrow">CONFIGURATIE</span><h2>AI instellingen</h2><p>Gebruik je eigen API-key van de gekozen provider.</p></div>
+        <form class="settings-form" id="settingsForm">
+          <label for="provider">AI-provider</label><select id="provider"><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option></select>
+          <label for="model">Modelnaam</label><input id="model" type="text" spellcheck="false" placeholder="Bijv. gpt-4o-mini" required>
+          <label for="apiKey">API-key</label><input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Plak je API-key">
+          <p class="fineprint">De key blijft alleen in Chrome session storage en wordt gewist wanneer Chrome volledig wordt afgesloten. Hij wordt alleen naar de gekozen AI-provider gestuurd.</p>
+          <div class="settings-actions"><button class="button primary" type="submit">Opslaan</button><button class="button secondary" type="button" id="testButton">Test verbinding</button></div>
+          <button class="button danger-ghost" type="button" id="clearKeyButton">API-key wissen</button><p class="feedback" id="settingsFeedback" aria-live="polite"></p>
+        </form>
+        <div class="security-note"><strong>Privacy en toegang</strong><p>Pagina-inhoud wordt alleen gelezen wanneer je op Lees pagina of Handy klikt. De inhoud wordt naar de geselecteerde AI-provider gestuurd. Toegang tot een website wordt per domein gevraagd.</p></div>
+      </section>
+    </main>
+    <footer class="footer"><span>EDITH BROWSER · LOCAL EXTENSION</span><span id="providerBadge">Geen AI gekoppeld</span></footer>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
