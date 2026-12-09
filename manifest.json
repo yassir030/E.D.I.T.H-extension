@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "E.D.I.T.H. Browser Assistant",
+  "description": "A browser-side AI assistant with page context and a controlled Handy mode.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "tabs", "scripting", "sidePanel"],
+  "host_permissions": ["https://api.openai.com/*", "https://api.anthropic.com/*", "https://generativelanguage.googleapis.com/*"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": {"service_worker": "service-worker.js"},
+  "action": {"default_title": "Open E.D.I.T.H."},
+  "side_panel": {"default_path": "sidepanel.html"}
+}
